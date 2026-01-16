@@ -1,0 +1,21 @@
+name: CI Docker Build
+
+# Déclenchement du workflow à chaque push sur main
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Lister les fichiers
+        run: ls -la
+
+      - name: Build de l'image Docker
+        run: docker build -t devops-ci-image .
